@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd9e8">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Bé ăn bé ngủ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffeef5;--bg2:#efe6ff;--card:#fff;--ink:#4a2a45;--mute:#a07b99;--pink:#ff7eb6;--pink2:#ffd3e6;--lilac:#b99cff;--mint:#aef0d3;--mintink:#16875c;--yel:#ffe7a3;--line:#ffc9df;--shadow:#ffc2dc}
+@media(prefers-color-scheme:dark){:root{--bg:#2a1630;--bg2:#1e1535;--card:#3a2142;--ink:#ffeaf5;--mute:#cfa6c6;--pink:#ff8fc2;--pink2:#5a2f55;--lilac:#a58bff;--mint:#1f5c47;--mintink:#8df0c3;--yel:#5c4a1c;--line:#6a3a64;--shadow:#1a0e20}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:500;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;line-height:1.45;padding-bottom:calc(92px + env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top)}
+h1,h2,h3,.bal{font-family:"Baloo 2",Nunito,sans-serif;margin:0}
+main{max-width:520px;margin:0 auto;padding:14px 14px 0}
+.hero{display:flex;gap:12px;align-items:center;margin:6px 0 14px}
+.mascot{font-size:64px;line-height:1;flex:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.bubble{position:relative;background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:10px 14px;box-shadow:0 4px 0 var(--shadow);flex:1}
+.bubble:before{content:"";position:absolute;left:-10px;top:26px;width:16px;height:16px;background:var(--card);border-left:2.5px solid var(--line);border-bottom:2.5px solid var(--line);transform:rotate(45deg)}
+.bubble b{font-family:"Baloo 2";font-size:19px;display:block;line-height:1.2}
+.bubble span{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:26px;padding:14px;margin-bottom:14px;box-shadow:0 5px 0 var(--shadow)}
+.card h3{font-size:18px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:8px 4px;text-align:center;box-shadow:0 4px 0 var(--shadow)}
+.stat .bal{font-size:22px;font-weight:800;line-height:1.1}
+.stat small{font-size:11px;color:var(--mute);font-weight:700}
+.bar{height:14px;border-radius:99px;background:var(--pink2);overflow:hidden;margin-bottom:14px;border:2px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lilac));border-radius:99px;transition:width .5s}
+.meal{display:flex;gap:12px;align-items:center}
+.thumb{width:84px;height:84px;border-radius:20px;object-fit:cover;flex:none;background:var(--pink2);display:grid;place-items:center;font-size:34px;border:2.5px dashed var(--line);cursor:default}
+img.thumb{border-style:solid;cursor:zoom-in}
+.grow{flex:1;min-width:0}
+.name{font-family:"Baloo 2";font-weight:700;font-size:18px;line-height:1.2}
+.meta{font-size:13px;color:var(--mute)}
+.done .meta{color:var(--mintink);font-weight:700}
+.tag{display:inline-block;background:var(--mint);color:var(--mintink);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:800;margin-left:4px}
+.btn{border:0;background:var(--pink);color:#fff;font:700 15px "Baloo 2",sans-serif;padding:8px 16px;border-radius:99px;cursor:pointer;margin-top:6px;box-shadow:0 3px 0 #e0559a;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.soft{background:var(--pink2);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.btn.lilac{background:var(--lilac);box-shadow:0 3px 0 #8467e6}
+.x{float:right;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
+.moods,.cups{display:flex;gap:8px;flex-wrap:wrap}
+.moods button,.cups button{border:2.5px solid var(--line);background:var(--bg);border-radius:18px;font-size:26px;padding:6px 10px;cursor:pointer;transition:transform .12s}
+.moods button[aria-pressed=true]{background:var(--yel);border-color:#ffc94d;transform:scale(1.12)}
+.cups button{font-size:24px;padding:4px 8px;opacity:.4;filter:grayscale(1)}
+.cups button[aria-pressed=true]{opacity:1;filter:none;background:#dff3ff;border-color:#8bd0ff}
+.big{font-family:"Baloo 2";font-size:34px;font-weight:800;line-height:1.1}
+.alert{background:var(--yel);border:2.5px solid #ffc94d;border-radius:20px;padding:10px 14px;margin-bottom:12px;font-weight:700;color:#6b4a00}
+.love{background:linear-gradient(135deg,var(--pink2),var(--bg2));border-style:dashed;text-align:center;font-weight:700}
+.love small{display:block;color:var(--mute);font-weight:600}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.strip figure{margin:0;flex:none;width:96px}
+.strip img{width:96px;height:96px;object-fit:cover;border-radius:18px;border:2.5px solid var(--line);display:block;cursor:zoom-in}
+.strip figcaption{font-size:11px;color:var(--mute);line-height:1.2;margin-top:3px}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:496px;margin:auto;display:flex;gap:6px;background:var(--card);border:2.5px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 5px 0 var(--shadow);z-index:5}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:700 15px "Baloo 2";padding:8px 4px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pink);color:#fff}
+.field{width:100%;padding:10px 14px;border-radius:16px;border:2.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:4px 0 10px}
+label{font-weight:800;font-size:14px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.trow input{width:auto;margin:0}
+dialog{border:2.5px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);padding:18px;width:min(92vw,380px);box-shadow:0 6px 0 var(--shadow)}
+dialog::backdrop{background:#4a2a4588}
+.empty{text-align:center;color:var(--mute);padding:36px 0;font-weight:700}
+#zoom{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:16px}
+#zoom.on{display:grid}#zoom img{max-width:100%;max-height:100%;border-radius:20px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.pop{position:fixed;font-size:26px;pointer-events:none;z-index:40;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),-170px) rotate(40deg);opacity:0}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none}.pop{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><div class="mascot" id="mascot">🐰</div><div class="bubble"><b id="hi"></b><span id="date"></span></div></div>
+  <section id="v-today"></section>
+  <section id="v-hist" hidden></section>
+  <section id="v-set" hidden></section>
+</main>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-v="today">🌸 Hôm nay</button>
+  <button role="tab" aria-selected="false" data-v="hist">📸 Nhật ký</button>
+  <button role="tab" aria-selected="false" data-v="set">⚙️ Cài đặt</button>
+</nav>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<dialog id="noteDlg"><h3>Ăn món gì nè? 😋</h3><input class="field" id="noteIn" maxlength="60" placeholder="Ví dụ: cơm gà, trái cây..."><button class="btn" id="noteOk">Lưu bữa ăn</button> <button class="btn soft" id="noteNo">Bỏ qua</button></dialog>
+<div id="toast" role="status"></div>
+<div id="zoom"><img alt="Ảnh phóng to"></div>
+
+<script>
+const MEALS=[["sang","Bữa sáng","🥐","07:30"],["trua","Bữa trưa","🍱","12:00"],["chieu","Bữa phụ chiều","🍓","15:30"],["toi","Bữa tối","🍜","19:00"]];
+const MOODS=["😆","🙂","😐","😮‍💨","🥺"];
+const PRAISE=["Giỏi quá đi 💖","Yêu bé ghê 🌷","Bé ngoan nhất nhà ✨","Ăn ngon nha 🍰"];
+let S={meals:{},sleeps:[],mood:{},water:{},cfg:{name:"Bé",msg:"Nhớ ăn đủ bữa nha, anh thương 💕",goal:8,bed:"23:00",rem:{sang:"07:30",trua:"12:00",chieu:"15:30",toi:"19:00"},notify:false},fired:{}};
+
+/* ---------- lưu trữ (ảnh nằm trên máy) ---------- */
+const DB=new Promise((res,rej)=>{const r=indexedDB.open("an-ngu",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function load(){try{const db=await DB;return await new Promise(r=>{const q=db.transaction("kv").objectStore("kv").get("state");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
+async function save(){try{const db=await DB;db.transaction("kv","readwrite").objectStore("kv").put(S,"state")}catch(e){toast("Không lưu được, hãy tắt chế độ riêng tư nha")}}
+
+/* ---------- tiện ích ---------- */
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())};
+const dur=ms=>{const m=Math.round(ms/60000);return Math.floor(m/60)+"g"+pad(m%60)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
+function burst(e){const r=(e&&e.target&&e.target.getBoundingClientRect)?e.target.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};
+  ["💖","✨","🌸","⭐","🍓","💕"].forEach((c,i)=>{const s=document.createElement("span");s.className="pop";s.textContent=c;s.style.left=r.left+r.width/2+"px";s.style.top=r.top+"px";s.style.setProperty("--dx",(i-2.5)*22+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1300)})}
+const today=()=>dkey(new Date());
+const mealCount=k=>Object.keys(S.meals[k]||{}).length;
+
+/* chụp ảnh -> nén -> đóng dấu giờ */
+let pending=null;
+function capture(){return new Promise(res=>{pending=res;const c=$("#cam");c.value="";c.click()})}
+$("#cam").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f||!pending){pending=null;return}
+  const res=pending;pending=null;
+  try{const bmp=await createImageBitmap(f);const k=Math.min(1,800/Math.max(bmp.width,bmp.height));
+    const cv=document.createElement("canvas");cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
+    const x=cv.getContext("2d");x.drawImage(bmp,0,0,cv.width,cv.height);
+    const t=new Date(),st=`${pad(t.getDate())}/${pad(t.getMonth()+1)}/${t.getFullYear()} ${hm(t)}`;
+    x.font=`700 ${Math.max(14,cv.width/26)}px sans-serif`;x.fillStyle="#fff";x.strokeStyle="#000";x.lineWidth=3;
+    x.strokeText(st,10,cv.height-12);x.fillText(st,10,cv.height-12);res(cv.toDataURL("image/jpeg",.65));
+  }catch(err){toast("Không đọc được ảnh, chụp lại nha");res(null)}
+});
+function askNote(){return new Promise(res=>{const d=$("#noteDlg"),i=$("#noteIn");i.value="";d.showModal();
+  const done=v=>{d.close();$("#noteOk").onclick=$("#noteNo").onclick=null;res(v)};
+  $("#noteOk").onclick=()=>done(i.value.trim());$("#noteNo").onclick=()=>done("");d.oncancel=()=>res("")})}
+
+/* ---------- hành động ---------- */
+async function logMeal(slot,ev){
+  const img=await capture();if(!img)return;const note=await askNote();
+  (S.meals[today()]??={})[slot]={img,t:Date.now(),note};await save();render();burst(ev);toast(PRAISE[Math.floor(Math.random()*PRAISE.length)]);
+}
+async function delMeal(slot){if(!confirm("Xóa ảnh bữa này?"))return;delete S.meals[today()][slot];await save();render()}
+const openSleep=()=>S.sleeps.find(s=>!s.end);
+async function sleepStart(ev){const img=await capture();if(!img)return;S.sleeps.push({start:Date.now(),startImg:img});await save();render();burst(ev);toast("Ngủ ngon nha, mơ đẹp 🌙")}
+async function sleepEnd(ev){const s=openSleep();if(!s)return;const img=await capture();if(!img)return;s.end=Date.now();s.endImg=img;await save();render();burst(ev);toast("Chào buổi sáng ☀️")}
+async function setMood(i){S.mood[today()]=S.mood[today()]===i?null:i;await save();render()}
+async function setCup(n){const k=today(),cur=S.water[k]||0;S.water[k]=cur===n?n-1:n;await save();render();if(S.water[k]>=S.cfg.goal&&cur<S.cfg.goal)burst()}
+
+/* ---------- thống kê ---------- */
+function streak(){let n=0,d=new Date();if(mealCount(dkey(d))<3)d.setDate(d.getDate()-1);
+  while(mealCount(dkey(d))>=3){n++;d.setDate(d.getDate()-1)}return n}
+function lastSleep(){return[...S.sleeps].reverse().find(s=>s.end)}
+function mascot(){const c=mealCount(today());return c>=4?"🥰":c>=2?"😋":c>=1?"🐰":"🥺"}
+
+/* ---------- giao diện ---------- */
+function renderToday(){
+  const k=today(),m=S.meals[k]||{},c=mealCount(k),o=openSleep(),ls=lastSleep(),cups=S.water[k]||0,md=S.mood[k];
+  let h=`<div class="card love">${esc(S.cfg.msg)}<small>lời nhắn từ anh</small></div>`;
+  h+=alertHtml();
+  h+=`<div class="stats"><div class="stat"><div class="bal">${c}/4</div><small>bữa hôm nay</small></div><div class="stat"><div class="bal">${streak()}🔥</div><small>ngày liên tiếp</small></div><div class="stat"><div class="bal">${ls?dur(ls.end-ls.start):"–"}</div><small>ngủ đêm qua</small></div></div>`;
+  h+=`<div class="bar"><i style="width:${c*25}%"></i></div>`;
+  h+=MEALS.map(([id,n,em])=>{const r=m[id];return `<div class="card meal ${r?"done":""}">
+    ${r?`<img class="thumb" src="${r.img}" alt="Ảnh ${n}" data-zoom>`:`<div class="thumb">${em}</div>`}
+    <div class="grow">${r?`<button class="x" data-del="${id}" aria-label="Xóa">✕</button>`:""}<div class="name">${n}${r?'<span class="tag">xong</span>':""}</div>
+    <div class="meta">${r?`${hm(r.t)}${r.note?" · "+esc(r.note):""}`:`Nhắc lúc ${S.cfg.rem[id]} · cần ảnh`}</div>
+    <button class="btn ${r?"soft":""}" data-meal="${id}">${r?"Chụp lại":"📷 Chụp ảnh"}</button></div></div>`}).join("");
+  h+=`<div class="card"><h3>🌙 Giấc ngủ</h3>`+(o
+    ?`<div class="big">${dur(Date.now()-o.start)}</div><div class="meta">Bé đi ngủ lúc ${hm(o.start)}. Dậy rồi thì chụp ảnh nha.</div><button class="btn lilac" data-sleep="end">☀️ Dậy rồi, chụp ảnh</button>`
+    :`${ls?`<div class="meta">${ls.end-ls.start>=(S.cfg.goal<1?0:7)*3600000?"Ngủ đủ giấc rồi 💤":"Hơi thiếu ngủ, tối nay ngủ sớm hơn nha 🥱"} · ${hm(ls.start)} → ${hm(ls.end)}</div>`:`<div class="meta">Chụp ảnh lúc đi ngủ để bắt đầu tính giờ. Giờ ngủ mục tiêu: ${S.cfg.bed}</div>`}<button class="btn lilac" data-sleep="start">🌙 Đi ngủ, chụp ảnh</button>`)+`</div>`;
+  h+=`<div class="card"><h3>💧 Uống nước ${cups}/${S.cfg.goal}</h3><div class="cups">${Array.from({length:S.cfg.goal},(_,i)=>`<button aria-pressed="${cups>i}" data-cup="${i+1}" aria-label="Ly ${i+1}">🥤</button>`).join("")}</div></div>`;
+  h+=`<div class="card"><h3>Hôm nay bé thấy sao?</h3><div class="moods">${MOODS.map((e,i)=>`<button aria-pressed="${md===i}" data-mood="${i}">${e}</button>`).join("")}</div></div>`;
+  $("#v-today").innerHTML=h;
+  $("#mascot").textContent=o?"😴":mascot();
+}
+function alertHtml(){const k=today(),now=new Date(),cur=pad(now.getHours())+":"+pad(now.getMinutes());
+  const due=MEALS.filter(([id])=>!(S.meals[k]||{})[id]&&S.cfg.rem[id]<=cur);
+  if(!due.length)return"";return `<div class="alert">⏰ Tới giờ rồi nè: ${due.map(d=>d[1].toLowerCase()).join(", ")}. Chụp ảnh gửi anh nha 💌</div>`}
+function renderHist(){
+  const days={};
+  for(const[d,ms]of Object.entries(S.meals))for(const[id,r]of Object.entries(ms))(days[d]??={items:[]}).items.push({t:r.t,img:r.img,cap:MEALS.find(x=>x[0]===id)[1]+" "+hm(r.t)});
+  for(const s of S.sleeps){(days[dkey(new Date(s.start))]??={items:[]}).items.push({t:s.start,img:s.startImg,cap:"🌙 Đi ngủ "+hm(s.start)});
+    if(s.end)(days[dkey(new Date(s.end))]??={items:[]}).items.push({t:s.end,img:s.endImg,cap:"☀️ Dậy "+hm(s.end)+" · ngủ "+dur(s.end-s.start)})}
+  const ks=Object.keys(days).sort().reverse();
+  const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return dkey(d)});
+  const meals7=wk.reduce((a,k)=>a+mealCount(k),0),sl=S.sleeps.filter(s=>s.end&&Date.now()-s.end<7*864e5),avg=sl.length?sl.reduce((a,s)=>a+s.end-s.start,0)/sl.length:0;
+  let h=`<div class="card"><h3>Tuần này 📊</h3><div class="meta">${meals7}/28 bữa đã chụp ảnh · ngủ trung bình ${avg?dur(avg):"chưa có"} · nước TB ${(wk.reduce((a,k)=>a+(S.water[k]||0),0)/7).toFixed(1)} ly/ngày</div></div>`;
+  h+=ks.length?ks.map(d=>{const[y,mo,da]=d.split("-");const md=S.mood[d];return `<div class="card"><h3>${da}/${mo}/${y} ${md!=null?MOODS[md]:""}</h3><div class="strip">${days[d].items.sort((a,b)=>a.t-b.t).map(i=>`<figure><img src="${i.img}" alt="${esc(i.cap)}" data-zoom><figcaption>${esc(i.cap)}</figcaption></figure>`).join("")}</div></div>`}).join("")
+    :`<div class="empty">Chưa có ảnh nào 🌱<br>Ghi bữa ăn đầu tiên ở tab Hôm nay nha</div>`;
+  $("#v-hist").innerHTML=h;
+}
+function renderSet(){const c=S.cfg;
+  $("#v-set").innerHTML=`<div class="card"><h3>Của bé 🎀</h3>
+    <label>Tên gọi</label><input class="field" id="c-name" value="${esc(c.name)}" maxlength="20">
+    <label>Lời nhắn hiện ở trang chủ</label><input class="field" id="c-msg" value="${esc(c.msg)}" maxlength="80">
+    <label>Mục tiêu uống nước (ly/ngày)</label><input class="field" id="c-goal" type="number" min="1" max="12" value="${c.goal}">
+    <label>Giờ đi ngủ mong muốn</label><input class="field" id="c-bed" type="time" value="${c.bed}"></div>
+  <div class="card"><h3>Giờ nhắc ăn ⏰</h3>${MEALS.map(([id,n])=>`<div class="trow"><label>${n}</label><input class="field" type="time" data-rem="${id}" value="${c.rem[id]}"></div>`).join("")}
+    <button class="btn lilac" id="c-notify">${c.notify?"🔔 Đang bật thông báo":"🔔 Bật thông báo"}</button>
+    <div class="meta" style="margin-top:6px">Thông báo chỉ hoạt động khi bé đang mở web (hoặc đã thêm web ra màn hình chính).</div></div>
+  <div class="card"><h3>Dữ liệu 💾</h3><div class="meta">Ảnh lưu ngay trên điện thoại của bé.</div><button class="btn" id="exp">Tải bản sao lưu</button></div>`;
+}
+function render(){$("#hi").textContent=`Chào ${S.cfg.name} ${["☀️","🌤️","🌙"][new Date().getHours()<11?0:new Date().getHours()<18?1:2]}`;renderToday();renderHist();renderSet()}
+
+/* ---------- nhắc giờ ---------- */
+function tick(){const now=new Date(),cur=pad(now.getHours())+":"+pad(now.getMinutes()),k=today();
+  for(const[id,n]of MEALS){const key=k+id;if(S.cfg.rem[id]<=cur&&!(S.meals[k]||{})[id]&&!S.fired[key]){S.fired[key]=1;save();
+    if(S.cfg.notify&&"Notification"in window&&Notification.permission==="granted")new Notification("Tới giờ rồi nè 🍽️",{body:`${n} đó, chụp ảnh gửi anh nha 💌`})}}
+  if(!$("#v-today").hidden&&!$("#noteDlg").open)renderToday()}
+setInterval(tick,60000);
+
+/* ---------- sự kiện ---------- */
+document.addEventListener("click",async e=>{
+  const t=e.target,d=t.dataset||{};
+  if(d.meal)logMeal(d.meal,e);else if(d.del)delMeal(d.del);
+  else if(d.sleep==="start")sleepStart(e);else if(d.sleep==="end")sleepEnd(e);
+  else if(d.cup)setCup(+d.cup);else if(d.mood!==undefined)setMood(+d.mood);
+  else if(d.zoom!==undefined){$("#zoom img").src=t.src;$("#zoom").classList.add("on")}
+  else if(t.closest("#zoom"))$("#zoom").classList.remove("on");
+  else if(t.id==="exp"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="an-ngu-"+today()+".json";a.click()}
+  else if(t.id==="c-notify"){if(!("Notification"in window))return toast("Trình duyệt này chưa hỗ trợ thông báo");
+    const p=await Notification.requestPermission();S.cfg.notify=p==="granted";await save();renderSet();toast(S.cfg.notify?"Đã bật thông báo 🔔":"Bé chưa cho phép thông báo")}
+  else if(t.closest(".tabs")&&d.v){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b===t));
+    ["today","hist","set"].forEach(v=>$("#v-"+v).hidden=v!==d.v);scrollTo(0,0)}
+});
+document.addEventListener("change",async e=>{const t=e.target,c=S.cfg;
+  if(t.dataset.rem){c.rem[t.dataset.rem]=t.value}else if(t.id==="c-name")c.name=t.value||"Bé";else if(t.id==="c-msg")c.msg=t.value;
+  else if(t.id==="c-goal")c.goal=Math.max(1,Math.min(12,+t.value||8));else if(t.id==="c-bed")c.bed=t.value;else return;
+  await save();renderToday();$("#hi").textContent=`Chào ${c.name} 🌸`;toast("Đã lưu 💕")});
+
+(async()=>{
+  $("#date").textContent=new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"long"});
+  const s=await load();if(s)S={...S,...s,cfg:{...S.cfg,...s.cfg,rem:{...S.cfg.rem,...(s.cfg||{}).rem}}};
+  render();tick();
+})();
+</script>
+</body>
+</html>

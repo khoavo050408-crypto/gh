@@ -1,0 +1,10 @@
+{
+  "name": "Bé ăn bé ngủ",
+  "short_name": "Ăn ngủ",
+  "lang": "vi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffeef5",
+  "theme_color": "#ffd9e8",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
